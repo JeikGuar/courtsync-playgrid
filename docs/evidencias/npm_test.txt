@@ -1,0 +1,34 @@
+# Ejecutado el 2026-12-01 sobre main @ b234bda
+
+ RUN  v5.1.2 D:/CURSOS Y BECAS/INGENIERIA INFORMATICA/GESTION DE PROYECTOS DE SOFTWARE/PROYECTO FINAL/courtsync-playgrid/frontend
+
+ ✓ src/test/utils.test.js > fechas > usa 0 = lunes como el backend 12ms
+ ✓ src/test/utils.test.js > fechas > calcula el lunes de la semana y suma días cruzando meses 1ms
+ ✓ src/test/utils.test.js > fechas > arma el calendario del mes en semanas de lunes a domingo 10ms
+ ✓ src/test/utils.test.js > selección de franjas > extiende hacia ambos lados, reduce por los bordes y reinicia al cambiar de celda 7ms
+ ✓ src/test/utils.test.js > selección de franjas > clasifica celdas: disponible, ocupada, mía, pasada y cerrada 1ms
+ ✓ src/test/utils.test.js > selección de franjas > solo permite reservar si todas las horas están libres 5ms
+ ✓ src/test/utils.test.js > selección de franjas > calcula las filas de horas de varios días 3ms
+ ✓ src/test/utils.test.js > ejes de gráficas > usa marcas enteras sin repetir para conteos pequeños y redondas para importes 3ms
+ ✓ src/test/utils.test.js > formato y query string > formatea importes y tarifas 2ms
+ ✓ src/test/utils.test.js > formato y query string > omite parámetros vacíos 1ms
+ ✓ src/test/app.test.jsx > Login y portal > muestra el login con acceso rápido a las cuentas demo y el estado de la plataforma 368ms
+ ✓ src/test/app.test.jsx > Login y portal > el acceso rápido de cliente entra al portal con la grilla de horarios 181ms
+ ✓ src/test/app.test.jsx > Login y portal > el administrador ve dashboard, canchas y usuarios 162ms
+ ✓ src/test/pages.test.jsx > Grilla semanal de horarios > muestra bloques disponibles con tarifa, ocupados y permite reservar varias horas seguidas 989ms
+ ✓ src/test/app.test.jsx > Login y portal > muestra el error del backend con credenciales incorrectas 483ms
+ ✓ src/test/pages.test.jsx > Grilla semanal de horarios > filtra canchas por deporte y cambia a la vista de día con todas las canchas 651ms
+ ✓ src/test/app.test.jsx > Login y portal > registra clientes con full_name 831ms
+ ✓ src/test/app.test.jsx > Login y portal > restaura la sesión con el token guardado y permite cerrarla 122ms
+ ✓ src/test/pages.test.jsx > Grilla semanal de horarios > muestra el error 409 del backend cuando otra persona tomó la franja 539ms
+ ✓ src/test/pages.test.jsx > Reservas con filtros avanzados > combina filtros de servidor (estado, fechas, cancha) y de cliente (deporte, tarifa) 573ms
+ ✓ src/test/pages.test.jsx > Reservas con filtros avanzados > cancela una reserva tras confirmar en el diálogo 182ms
+ ✓ src/test/pages.test.jsx > Dashboard administrativo > muestra KPIs, gráficas y exporta el CSV con los filtros activos 285ms
+ ✓ src/test/pages.test.jsx > Gestión de canchas y horarios > convierte horarios entre backend y editor y valida apertura < cierre 5ms
+ ✓ src/test/pages.test.jsx > Gestión de canchas y horarios > crea una cancha con su horario semanal 1313ms
+
+ Test Files  3 passed (3)
+      Tests  24 passed (24)
+   Start at  16:19:43
+   Duration  8.97s (environment 42%, tests 37%, setup 14%, import 3%, transform 3%)
+

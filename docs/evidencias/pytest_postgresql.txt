@@ -1,0 +1,60 @@
+# Ejecutado el 2026-12-01 sobre main @ b234bda
+============================= test session starts =============================
+platform win32 -- Python 3.15.0, pytest-9.2.0, pluggy-1.7.0 -- D:\CURSOS Y BECAS\INGENIERIA INFORMATICA\GESTION DE PROYECTOS DE SOFTWARE\PROYECTO FINAL\courtsync-playgrid\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\CURSOS Y BECAS\INGENIERIA INFORMATICA\GESTION DE PROYECTOS DE SOFTWARE\PROYECTO FINAL\courtsync-playgrid\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 48 items
+
+tests/test_auth_users.py::test_health_reports_database PASSED            [  2%]
+tests/test_auth_users.py::test_login_returns_token_and_user PASSED       [  4%]
+tests/test_auth_users.py::test_login_is_case_insensitive_and_rejects_bad_password PASSED [  6%]
+tests/test_auth_users.py::test_register_always_creates_client_and_rejects_duplicates PASSED [  8%]
+tests/test_auth_users.py::test_register_validates_input PASSED           [ 10%]
+tests/test_auth_users.py::test_me_requires_valid_token PASSED            [ 12%]
+tests/test_auth_users.py::test_admin_manages_users_and_inactive_users_cannot_log_in PASSED [ 14%]
+tests/test_auth_users.py::test_admin_cannot_demote_or_deactivate_self PASSED [ 16%]
+tests/test_auth_users.py::test_promoted_user_gets_admin_access PASSED    [ 18%]
+tests/test_auth_users.py::test_seed_is_idempotent PASSED                 [ 20%]
+tests/test_availability_reports.py::test_weekly_availability_grid PASSED [ 22%]
+tests/test_availability_reports.py::test_availability_marks_closed_days_and_past_slots PASSED [ 25%]
+tests/test_availability_reports.py::test_availability_validates_days PASSED [ 27%]
+tests/test_availability_reports.py::test_report_requires_admin PASSED    [ 29%]
+tests/test_availability_reports.py::test_report_summary_totals_and_occupancy PASSED [ 31%]
+tests/test_availability_reports.py::test_report_filters_by_court_and_sport PASSED [ 33%]
+tests/test_availability_reports.py::test_report_default_range_is_current_month_and_validates_range PASSED [ 35%]
+tests/test_availability_reports.py::test_csv_export PASSED               [ 37%]
+tests/test_courts.py::test_seed_courts_include_weekly_schedules PASSED   [ 39%]
+tests/test_courts.py::test_court_filters PASSED                          [ 41%]
+tests/test_courts.py::test_courts_require_authentication PASSED          [ 43%]
+tests/test_courts.py::test_client_cannot_manage_courts PASSED            [ 45%]
+tests/test_courts.py::test_admin_creates_court_with_default_or_custom_schedule PASSED [ 47%]
+tests/test_courts.py::test_court_validation PASSED                       [ 50%]
+tests/test_courts.py::test_admin_updates_and_deactivates_court PASSED    [ 52%]
+tests/test_courts.py::test_admin_replaces_weekly_schedule PASSED         [ 54%]
+tests/test_courts.py::test_unknown_court_returns_404 PASSED              [ 56%]
+tests/test_reservations.py::test_create_reservation_freezes_rate PASSED  [ 58%]
+tests/test_reservations.py::test_rate_change_does_not_alter_existing_reservations PASSED [ 60%]
+tests/test_reservations.py::test_overlapping_reservations_are_rejected[10:00-11:00] PASSED [ 62%]
+tests/test_reservations.py::test_overlapping_reservations_are_rejected[09:00-11:00] PASSED [ 64%]
+tests/test_reservations.py::test_overlapping_reservations_are_rejected[10:00-12:00] PASSED [ 66%]
+tests/test_reservations.py::test_overlapping_reservations_are_rejected[08:00-13:00] PASSED [ 68%]
+tests/test_reservations.py::test_adjacent_slots_and_other_courts_are_allowed PASSED [ 70%]
+tests/test_reservations.py::test_reservation_validation PASSED           [ 72%]
+tests/test_reservations.py::test_today_slot_that_already_started_is_rejected PASSED [ 75%]
+tests/test_reservations.py::test_inactive_court_cannot_be_booked PASSED  [ 77%]
+tests/test_reservations.py::test_clients_only_see_their_own_reservations PASSED [ 79%]
+tests/test_reservations.py::test_list_filters PASSED                     [ 81%]
+tests/test_reservations.py::test_update_reservation_recalculates_amount PASSED [ 83%]
+tests/test_reservations.py::test_update_reservation_conflict PASSED      [ 85%]
+tests/test_reservations.py::test_cancel_frees_slot_and_is_not_repeatable PASSED [ 87%]
+tests/test_reservations.py::test_client_cannot_cancel_started_reservation_but_admin_can PASSED [ 89%]
+tests/test_reservations.py::test_partial_unique_index_blocks_duplicate_confirmed_rows PASSED [ 91%]
+tests/test_reservations.py::test_database_check_constraints PASSED       [ 93%]
+tests/test_reservations.py::test_unique_index_violation_maps_to_409 PASSED [ 95%]
+tests/test_reservations.py::test_concurrent_reservations_only_one_wins[ranges0] PASSED [ 97%]
+tests/test_reservations.py::test_concurrent_reservations_only_one_wins[ranges1] PASSED [100%]
+
+============================= 48 passed in 13.85s =============================
