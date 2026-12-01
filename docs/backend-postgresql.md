@@ -67,7 +67,7 @@ Implementa el modelo ER y el DDL del artefacto técnico HU06 ([Modelo_ER_PlayGri
 | `booking_date`, `price`, `status: confirmed` | `reservation_date`, `hourly_rate_snapshot` + `total_amount`, `status: CONFIRMED` |
 | reporte `total_bookings`, `revenue` por cancha | `total_reservations`, `occupancy_rate`, `by_day`, `by_weekday`, … |
 
-El frontend actual todavía usa la API anterior; se adapta en la fase de frontend.
+El frontend (React 19 + Vite) consume esta API.
 
 ## Pruebas
 

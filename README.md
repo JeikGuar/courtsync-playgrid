@@ -9,7 +9,8 @@ PlayGrid es una plataforma web para consultar canchas deportivas y gestionar res
 - HU04: creación, consulta y cancelación de reservas; horario, fecha, tarifa histórica y doble reserva.
 - HU05: reportes administrativos con ocupación, ingresos por cancha/día y exportación CSV.
 - Persistencia PostgreSQL + Alembic: `users`, `courts`, `court_schedules`, `reservations` con índice único parcial anti doble reserva y tarifa histórica congelada.
-- HU06: arquitectura inicial y experiencia responsive React + FastAPI.
+- HU06: arquitectura React + FastAPI y experiencia responsive basada en los mockups (`docs/mockups/`).
+- Frontend (React 19 + Vite): login con acceso rápido demo, grilla semanal interactiva de horarios con reserva directa, filtros avanzados de reservas, dashboard administrativo con KPIs, gráficas y exportación CSV, gestión de canchas, horarios y usuarios.
 
 ## Ejecución con Docker (recomendado)
 
@@ -17,7 +18,13 @@ PlayGrid es una plataforma web para consultar canchas deportivas y gestionar res
 docker compose up
 ```
 
-Levanta PostgreSQL (`db`), aplica `alembic upgrade head`, carga los datos demo y arranca backend y frontend.
+Levanta PostgreSQL (`db`), aplica `alembic upgrade head`, carga los datos demo y arranca backend y frontend (zona horaria `America/Bogota`). La primera vez tarda unos minutos mientras se instalan dependencias.
+
+| Servicio | URL |
+|---|---|
+| Aplicación | http://localhost:5173 |
+| API (Swagger) | http://localhost:8000/docs |
+| Salud de la API | http://localhost:8000/api/health |
 
 ## Ejecución local
 
@@ -45,7 +52,7 @@ npm install
 npm run dev
 ```
 
-La aplicación queda disponible en `http://localhost:5173`.
+La aplicación queda disponible en `http://localhost:5173`. Para apuntar a otra API: `$env:VITE_API_URL = "https://.../api"`.
 
 Pruebas:
 
@@ -56,4 +63,4 @@ cd ..\frontend; npm test; npm run build
 
 ## Pendiente
 
-El frontend aún consume la API del Sprint 1–2 y se actualizará en la siguiente fase (ver cambios incompatibles en `docs/backend-postgresql.md`). Infraestructura AWS y CI/CD corresponden a una fase posterior del roadmap.
+Infraestructura AWS (S3/CloudFront, App Runner, RDS) y CI/CD corresponden a una fase posterior del roadmap.

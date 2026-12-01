@@ -5,6 +5,8 @@ services:
       POSTGRES_DB: playgrid
       POSTGRES_USER: playgrid
       POSTGRES_PASSWORD: playgrid
+      TZ: America/Bogota
+    command: ["postgres", "-c", "timezone=America/Bogota"]
     volumes: ["pgdata:/var/lib/postgresql/data"]
     ports: ["5432:5432"]
     healthcheck:
@@ -20,6 +22,8 @@ services:
       DATABASE_URL: postgresql+psycopg://playgrid:playgrid@db:5432/playgrid
       SECRET_KEY: playgrid-development-secret-change-in-production
       SEED_DEMO_DATA: "true"
+      # Hora local del negocio: define qué franjas ya pasaron y los created_at/cancelled_at.
+      TZ: America/Bogota
     command: sh -c "pip install -r requirements.txt && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
     ports: ["8000:8000"]
     depends_on:
@@ -31,6 +35,9 @@ services:
     volumes:
       - "./frontend:/app"
       - "/app/node_modules"
+    environment:
+      VITE_USE_POLLING: "true"
+      VITE_API_URL: http://localhost:8000/api
     command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
     ports: ["5173:5173"]
     depends_on: [backend]
